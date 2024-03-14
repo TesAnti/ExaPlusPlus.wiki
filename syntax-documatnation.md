@@ -8,6 +8,16 @@ x = 1;
 x = #env;
 ```
 
+## increment/decrement
+```
+x++;
+x--;
+```
+compiles to
+```
+ADDI X 1 X
+SUBI X 1 X
+```
 ## statements
 
 ### movement
@@ -57,6 +67,70 @@ COPY T X
 ```
 in respect to correct operations order(multiplication done first)
 
+**WARNING!** you can't popperly compute expressions like `x = (2 + 3) * (2 + 2)` since it would require a stack whish we don't have in EXAPUNKS.
+Expressions like `x = (2 + 3) * 4 * 4` will wokr just fine. So simpple rule is to use only one parenthesis pair.
+
+
 ### control flow
+Exa++ has `if` statement similar to C++. `else` part is optional.
+```
+if (x > 0)
+{
+    grab 100;
+}
+else
+{
+    grab 200;
+}
+```
+will be compiled to
+```
+; IF0
+TEST X > 0
+FJMP IF0_ELSE
+GRAB 100
+JUMP IF0_END
+MARK IF0_ELSE
+GRAB 200
+MARK IF0_END
+HALT
+```
+
+### loops
+#### forever
+used when you need constantly repeat the same action:
+```
+forever{
+    grab 400;
+    drop;
+}
+```
+compiles to
+```
+; FOREVER0
+MARK FOREVER0_START
+GRAB 400
+DROP
+JUMP FOREVER0_START
+MARK FOREVER0_END
+HALT
+```
+#### while
+```
+while(x<10){
+    x++;
+}
+```
+compiles to
+```
+; WHILE0
+MARK WHILE0_START
+TEST X < 10
+FJMP WHILE0_END
+ADDI X 1 X
+JUMP WHILE0_START
+MARK WHILE0_END
+HALT
+```
 
 
