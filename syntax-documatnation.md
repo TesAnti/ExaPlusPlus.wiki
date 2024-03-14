@@ -132,4 +132,20 @@ MARK WHILE0_END
 HALT
 ```
 
+## exa definition
+You can use exa definitions to spawn exas later. You can spawn an exa using `spawn` command
+```
+exa test{
+  x=1;
+}
+spawn test;
+```
+compiles to:
+```
+REPL test
+HALT
+MARK test
+COPY 1 X
+HALT
+```
 
