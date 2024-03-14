@@ -52,8 +52,11 @@ Exa++|Compiled to| Description
 ```wait;```|```VOID M```|Waits until received massage from other exa
 
 special case for swiz. it is expression now instead of statement.
-`x=x|1234`
+
+```x=x|1234```
+
 will compile to:
+
 ```SWIZ X 1234 X```
 
 ## math
