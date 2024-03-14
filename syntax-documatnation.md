@@ -12,19 +12,19 @@ x = #env;
 
 ### movement
 Exa++|Compiled to| Description
------|------
+-----|------|------
 ```link R/N;```|```LINK R/N```|Traverse the link with the specified ID
 
 ### networking
 Exa++|Compiled to
------|------
+-----|------|------
 ```mode;```|```MODE```|Toggle between global and local mode
 ```send R/N;```|```COPY R/N M```| Sends R/N to other exa in respect to selected mode
 ```x = recv;```|```COPY M X```| Receives from other exa in respect to selected mode
 
 ### files
 Exa++|Compiled to| Description
------|------
+-----|------|------
 ```make;```|```MAKE```| Create and grab a new file
 ```drop;```|```DROP```| Drop file
 ```grab R/N;```|```GRAB R/N```| Grab the file with the specified ID
@@ -37,7 +37,7 @@ of values.
 ### other
 
 Exa++|Compiled to| Description
------|------
+-----|------|------
 ```swiz x 1234```|```SWIZ X 1234 X```|Swizzle the value of the first operand using the value of the second operand as a swizzle
 mask and store the result in the third operand
 ```kill;```|```KILL```|Terminate another EXA in the same host as this EXA
