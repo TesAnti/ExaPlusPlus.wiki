@@ -2,11 +2,12 @@
 
 ## literals
 
-You have number, variable(the only variable you can use is **`x`**) and environment variable(you can meet them in some levels, their names starting with `#`)
+Exa++ has number, variable(the only variable you can use is **`x`**) and environment variable(you can meet them in some levels, their names starting with `#`)
 ```cpp
 x = 1;
 x = #env;
 ```
+
 
 ## increment/decrement
 ```
@@ -18,21 +19,19 @@ compiles to
 ADDI X 1 X
 SUBI X 1 X
 ```
-## statements
-
-### movement
+## movement
 Exa++|Compiled to| Description
 -----|------|------
 ```link R/N;```|```LINK R/N```|Traverse the link with the specified ID
 
-### networking
+## networking
 Exa++|Compiled to|Description
 -----|------|------
 ```mode;```|```MODE```|Toggle between global and local mode
 ```send R/N;```|```COPY R/N M```| Sends R/N to other exa in respect to selected mode
 ```x = recv;```|```COPY M X```| Receives from other exa in respect to selected mode
 
-### files
+## files
 Exa++|Compiled to| Description
 -----|------|------
 ```make;```|```MAKE```| Create and grab a new file
@@ -44,7 +43,7 @@ of values.
 ```write R/N;```|```COPY R/N F```| Writes R/N into the file
 ```cut;```|```VOID F```| Cuts out(removes) currently selected value from file
 
-### other
+## other
 
 Exa++|Compiled to| Description
 -----|------|------
@@ -54,7 +53,7 @@ mask and store the result in the third operand
 ```die;```|```HALT```|Terminate this EXA
 ```wait;```|```VOID M```|Waits until received massage from other exa
 
-### math
+## math
 Mathematical expressions can be written as in any other programming language.
 ```
 x = 2 + 3 * 4;
@@ -71,7 +70,7 @@ in respect to correct operations order(multiplication done first)
 Expressions like `x = (2 + 3) * 4 * 4` will wokr just fine. So simpple rule is to use only one parenthesis pair.
 
 
-### control flow
+## control flow
 Exa++ has `if` statement similar to C++. `else` part is optional.
 ```
 if (x > 0)
@@ -96,8 +95,8 @@ MARK IF0_END
 HALT
 ```
 
-### loops
-#### forever
+## loops
+### forever
 used when you need constantly repeat the same action:
 ```
 forever{
@@ -115,7 +114,7 @@ JUMP FOREVER0_START
 MARK FOREVER0_END
 HALT
 ```
-#### while
+### while
 ```
 while(x<10){
     x++;
