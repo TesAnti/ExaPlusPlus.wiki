@@ -51,7 +51,7 @@ Exa++|Compiled to| Description
 ```die;```|```HALT```|Terminate this EXA
 ```wait;```|```VOID M```|Waits until received massage from other exa
 
-special case for swiz. it is expression now instead of statement.
+special case for **swiz**. it is expression now instead of statement.
 
 ```x=x|1234```
 
