@@ -47,10 +47,13 @@ of values.
 
 Exa++|Compiled to| Description
 -----|------|------
-```x=x|1234```|```SWIZ X 1234 X```|Swizzle the value of the first operand using the value of the second operand as a swizzle mask and store the result in the third operand
 ```kill;```|```KILL```|Terminate another EXA in the same host as this EXA
 ```die;```|```HALT```|Terminate this EXA
 ```wait;```|```VOID M```|Waits until received massage from other exa
+special case for swiz. it is expression now instead of statement.
+`x=x|1234`
+will compile to:
+```SWIZ X 1234 X```
 
 ## math
 Mathematical expressions can be written as in any other programming language.
