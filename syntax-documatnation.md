@@ -16,7 +16,7 @@ Exa++|Compiled to| Description
 ```link R/N;```|```LINK R/N```|Traverse the link with the specified ID
 
 ### networking
-Exa++|Compiled to
+Exa++|Compiled to|Description
 -----|------|------
 ```mode;```|```MODE```|Toggle between global and local mode
 ```send R/N;```|```COPY R/N M```| Sends R/N to other exa in respect to selected mode
