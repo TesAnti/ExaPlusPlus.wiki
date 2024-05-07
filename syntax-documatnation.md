@@ -42,6 +42,7 @@ of values.
 ```x = read;```|```COPY F X```| Reads selected value from file
 ```write R/N;```|```COPY R/N F```| Writes R/N into the file
 ```cut;```|```VOID F```| Cuts out(removes) currently selected value from file
+```x = eof;```|```COPY EOF X```| Checks if there is an end of file
 
 ## other
 
